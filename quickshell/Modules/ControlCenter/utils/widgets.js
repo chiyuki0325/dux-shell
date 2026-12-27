@@ -22,7 +22,7 @@ function isSliderWidget(id) {
 }
 
 function canShrink(id) {
-    return id !== "user";
+    return true;
 }
 
 function isSmall(widget, rows) {
@@ -30,7 +30,7 @@ function isSmall(widget, rows) {
 }
 
 function canGroup(widget) {
-    return canShrink(widget?.id) && !isSliderWidget(widget?.id) && ![GROUP_ID, SPACER_ID].includes(widget?.id);
+    return canShrink(widget?.id) && widget?.id !== "user" && !isSliderWidget(widget?.id) && ![GROUP_ID, SPACER_ID].includes(widget?.id);
 }
 
 // Members of a group that no longer exists fall back to the grid.

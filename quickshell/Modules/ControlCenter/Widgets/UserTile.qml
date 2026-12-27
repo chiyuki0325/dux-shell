@@ -17,20 +17,23 @@ Item {
     property real columns: 2
     property real rows: 2
     property bool compact: false
+    property bool small: false
 
     signal optionChanged(string key, var value)
 
-    readonly property bool wide: width >= height * 2
+    readonly property real bodyInset: small ? Math.max(0, (height - CcMetrics.smallRowHeight) / 2) : 0
+    readonly property real bodyHeight: Math.max(0, height - bodyInset * 2)
+    readonly property bool wide: width >= bodyHeight * 2
     readonly property bool background: widgetData?.background === true
     readonly property bool tall: height >= CcMetrics.gridRowUnit * 2
-    readonly property real inset: background ? (tall ? CcMetrics.tallTilePadding : CcMetrics.tilePadding) : 0
-    readonly property real avatarSide: Math.min(width, height) - inset * 2
+    readonly property real inset: background ? (tall ? CcMetrics.tallTilePadding : small ? CcMetrics.smallTilePadding : CcMetrics.tilePadding) : 0
+    readonly property real avatarSide: Math.min(width, bodyHeight) - inset * 2
     readonly property string shape: widgetData?.shape ?? WidgetUtils.USER_SHAPES[0]
     readonly property bool tapToClose: interactive && (host?.tapToClose ?? false)
     readonly property real bodyRadius: {
         if (!background)
             return Theme.fullRadius(avatarSide, avatarSide);
-        return CcMetrics.tileRadius(width, height);
+        return CcMetrics.tileRadius(width, height, bodyHeight);
     }
 
     width: parent?.width ?? 0
@@ -41,7 +44,10 @@ Item {
     Accessible.name: UserInfoService.fullName || UserInfoService.username
 
     Rectangle {
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: parent.right
+        y: root.bodyInset
+        height: root.bodyHeight
         radius: root.bodyRadius
         color: CcMetrics.tileInactiveColor
         border.width: Theme.layerOutlineWidth
@@ -50,8 +56,12 @@ Item {
     }
 
     UserIdentity {
-        anchors.fill: parent
-        anchors.margins: root.inset
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: root.inset
+        anchors.rightMargin: root.inset
+        y: root.bodyInset + root.inset
+        height: Math.max(0, root.bodyHeight - root.inset * 2)
         live: root.live
         narrow: !root.wide
         shape: root.shape
@@ -66,7 +76,10 @@ Item {
 
     StyledButton {
         objectName: "userCloseButton"
-        anchors.fill: parent
+        anchors.left: parent.left
+        anchors.right: parent.right
+        y: root.bodyInset
+        height: root.bodyHeight
         visible: root.tapToClose
         radius: root.bodyRadius
         Accessible.name: I18n.tr("Close")
@@ -85,7 +98,7 @@ Item {
     StyledButton {
         objectName: "userAvatarButton"
         x: !root.wide ? (root.width - width) / 2 : I18n.isRtl ? root.width - root.inset - width : root.inset
-        y: (root.height - height) / 2
+        y: root.bodyInset + (root.bodyHeight - height) / 2
         width: root.avatarSide
         height: root.avatarSide
         radius: Theme.fullRadius(width, height)
