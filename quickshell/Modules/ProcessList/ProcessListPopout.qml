@@ -79,7 +79,9 @@ DPopout {
             LayoutMirroring.enabled: I18n.isRtl
             LayoutMirroring.childrenInherit: true
 
-            implicitHeight: styleLoader.implicitHeight + PopoutMetrics.contentGap + monitorButton.implicitHeight + PopoutMetrics.contentPadding * 2
+            readonly property bool showMonitorButton: SettingsData.sysmonPopoutShowFooter
+
+            implicitHeight: styleLoader.implicitHeight + PopoutMetrics.contentPadding * 2 + (showMonitorButton ? PopoutMetrics.contentGap + monitorButton.implicitHeight : 0)
             radius: Theme.cornerRadius
             color: "transparent"
             clip: true
@@ -156,7 +158,7 @@ DPopout {
                 id: styleLoader
                 anchors.fill: parent
                 anchors.margins: PopoutMetrics.contentPadding
-                anchors.bottomMargin: PopoutMetrics.contentPadding + PopoutMetrics.contentGap + monitorButton.implicitHeight
+                anchors.bottomMargin: PopoutMetrics.contentPadding + (processListContent.showMonitorButton ? PopoutMetrics.contentGap + monitorButton.implicitHeight : 0)
                 sourceComponent: {
                     switch (processListPopout.style) {
                     case "compact":
@@ -173,6 +175,7 @@ DPopout {
 
             SysmonMonitorButton {
                 id: monitorButton
+                visible: processListContent.showMonitorButton
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 anchors.margins: PopoutMetrics.contentPadding

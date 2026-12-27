@@ -1407,6 +1407,9 @@ var LOCAL_SPEC = {
         def: "circle",
         coerce: oneOf(BATTERY_POPOUT_POWER_STYLES)
     },
+    sysmonPopoutShowFooter: {
+        def: true
+    },
     batteryNotifyLow: {
         def: false
     },

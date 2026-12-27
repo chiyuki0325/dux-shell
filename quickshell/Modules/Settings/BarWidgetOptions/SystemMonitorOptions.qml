@@ -95,5 +95,13 @@ Column {
             value: root.page.value("popout")
             onValueSelected: v => root.page.set("popout", v)
         }
+
+        SettingsToggleRow {
+            settingKey: "sysmonPopoutShowFooter"
+            tags: ["sysmon", "system monitor", "popout", "footer", "button", "processes"]
+            text: I18n.tr("Show footer")
+            checked: SettingsData.sysmonPopoutShowFooter
+            onToggled: checked => SettingsData.set("sysmonPopoutShowFooter", checked)
+        }
     }
 }
