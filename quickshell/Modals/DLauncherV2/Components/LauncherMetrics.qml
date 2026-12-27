@@ -47,9 +47,9 @@ Singleton {
     readonly property real iconsCellHeight: tileGap + iconsIconSize + Theme.spacingS + tileLabelBaseline + tileContentPad * 2
     readonly property real previewWidth: Theme.listItemHeight
     readonly property real previewHeight: Theme.avatarSize
-    readonly property real footerHeight: Math.max(Theme.buttonHeightXXS, Theme.buttonHeightXS + Theme.densityStepS)
-    readonly property real chromeHeight: Theme.spacingM + pillHeight + resultsGap
     readonly property real modeChipHeight: Theme.buttonHeightXS - Theme.spacingXS * 2
+    readonly property real footerHeight: modeChipHeight + Theme.spacingM * 2
+    readonly property real chromeHeight: Theme.spacingM + pillHeight + resultsGap
     readonly property int maxVisibleRows: Theme.launcherMaxVisibleRows
     readonly property real fadeLength: Theme.spacingXL
     readonly property real maxResultsHeight: maxVisibleRows * (rowHeight + rowGap) + sectionBand + fadeLength
