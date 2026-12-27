@@ -7,6 +7,7 @@ Item {
     readonly property var log: Log.scoped("DPopout")
 
     property string layerNamespace: "dms:popout"
+    property real cornerRadius: Theme.popoutRadius
     property Component content: null
     property Component overlayContent: null
     property real popupWidth: 400
@@ -139,7 +140,7 @@ Item {
     function alignedYFor(overTop, overBottom, height = popupHeight) {
         return impl.item?.alignedYFor(overTop, overBottom, height) ?? 0;
     }
-    readonly property vector4d surfaceCornerRadii: impl.item?.surfaceCornerRadii ?? Qt.vector4d(Theme.popoutRadius, Theme.popoutRadius, Theme.popoutRadius, Theme.popoutRadius)
+    readonly property vector4d surfaceCornerRadii: impl.item?.surfaceCornerRadii ?? Qt.vector4d(root.cornerRadius, root.cornerRadius, root.cornerRadius, root.cornerRadius)
     readonly property real maskX: impl.item ? impl.item.maskX : 0
     readonly property real maskY: impl.item ? impl.item.maskY : 0
     readonly property real maskWidth: impl.item ? impl.item.maskWidth : 0

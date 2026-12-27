@@ -73,6 +73,8 @@ FocusScope {
     readonly property int usedPageCount: Pages.pageCount(layoutWidgets, widget => widgetModel.isTileShown(widget))
     // Edit mode adds an empty page after the last used one to drop or add on.
     readonly property int pageCount: usedPageCount + (host.editMode ? 1 : 0)
+    readonly property real bottomPadding: pageCount > 1 ? CcMetrics.pageFooterHeight : CcMetrics.sheetPadding
+    readonly property real verticalPadding: CcMetrics.sheetPadding + bottomPadding
     readonly property CcTileGrid widgetGrid: pager.currentItem as CcTileGrid
     readonly property list<Item> pageGrids: pager.items
     // The band stays with the page it opened on while it collapses, so switching page never moves it across.
@@ -158,7 +160,7 @@ FocusScope {
     // Held during a drag so the trash never moves under the pointer.
     readonly property real heldGridHeight: gridDragging ? restingGridHeight + dragRoom : gridHeight
     // The popout sizes to where the band is going; the content inside follows the band frame by frame.
-    readonly property real targetImplicitHeight: CcMetrics.gridVerticalPadding + (fixedHeight ? Math.max(fixedGridHeight, gridDragging ? Math.max(heldGridHeight, gridTargetHeight) : gridTargetHeight) : gridDragging ? Math.max(heldGridHeight, gridTargetHeight) : gridTargetHeight)
+    readonly property real targetImplicitHeight: verticalPadding + (fixedHeight ? Math.max(fixedGridHeight, gridDragging ? Math.max(heldGridHeight, gridTargetHeight) : gridTargetHeight) : gridDragging ? Math.max(heldGridHeight, gridTargetHeight) : gridTargetHeight)
     readonly property bool contentOverflows: targetImplicitHeight > (host.maxPopupHeight ?? host.availableHeight ?? Infinity)
     property Item detailReturnFocus: null
     readonly property var editKeys: ["controlCenterWidgets", "controlCenterColumns", "controlCenterRows"]
@@ -182,12 +184,12 @@ FocusScope {
     readonly property bool panelResizing: panelResizer.resizing
     readonly property bool swipeAllowed: editIdle && !widgetSheetOpen && !widgetPopoverOpen && detailBand.shownSection === ""
     readonly property real sheetContentWidth: host.sheetContentWidth ?? CcMetrics.sheetWidthFor(gridColumns)
-    readonly property vector4d surfaceCornerRadii: host.surfaceCornerRadii ?? Qt.vector4d(Theme.popoutRadius, Theme.popoutRadius, Theme.popoutRadius, Theme.popoutRadius)
+    readonly property vector4d surfaceCornerRadii: host.surfaceCornerRadii ?? Qt.vector4d(Theme.windowRadius, Theme.windowRadius, Theme.windowRadius, Theme.windowRadius)
     // A dim can't follow a frame-attached body past its square corners; the covered content is faded out anyway.
     readonly property bool sheetsDim: !CcMetrics.hideCoveredContent || Math.min(surfaceCornerRadii.x, surfaceCornerRadii.y, surfaceCornerRadii.z, surfaceCornerRadii.w) > 0
     readonly property int gridColumnCap: host.gridColumnCap ?? CcMetrics.columnCapFor((host.triggerScreen?.width ?? CcMetrics.sheetWidthDefault + Theme.spacingL * 2) - Theme.spacingL * 2)
     readonly property int gridColumns: host.gridColumns ?? Math.min(CcMetrics.gridColumns, gridColumnCap)
-    readonly property real availableGridHeight: (host.availableHeight ?? (host.triggerScreen?.height ?? CcMetrics.fallbackScreenHeight) - CcMetrics.maxHeightInset) - CcMetrics.gridVerticalPadding - editRoom
+    readonly property real availableGridHeight: (host.availableHeight ?? (host.triggerScreen?.height ?? CcMetrics.fallbackScreenHeight) - CcMetrics.maxHeightInset) - verticalPadding - editRoom
     readonly property real pageGridHeight: fixedHeight ? Math.min(availableGridHeight, fixedGridHeight) : availableGridHeight
     readonly property DPanelResizer panelResizer: DPanelResizer {
         popout: root.host
@@ -202,7 +204,7 @@ FocusScope {
         rowEdgeFor: rows => {
             const gridHeight = PanelLayout.heightForRows(root.pageLayouts, rows, CcMetrics.gridRowUnit, CcMetrics.gridGap);
             // Logical edges stay distinct below the dock floor, so a smaller height can be chosen before Finish.
-            const height = CcMetrics.gridVerticalPadding + gridHeight + root.chromeHeight;
+            const height = root.verticalPadding + gridHeight + root.chromeHeight;
             return root.host.resizeYFor(height) + ((root.host.growsFromTop ?? true) ? height : 0);
         }
         minRows: Math.min(root.rowCap, CcMetrics.minimumRows)
@@ -940,7 +942,7 @@ FocusScope {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: root.chromeHeight + CcMetrics.pageFooterHeight
+        anchors.bottomMargin: root.chromeHeight + root.bottomPadding
         readonly property bool bandCollapsing: detailBand.height > detailBand.targetHeight
         readonly property bool overflowActive: root.contentOverflows || bandCollapsing
 
@@ -1290,7 +1292,7 @@ FocusScope {
         id: editActions
 
         x: 0
-        y: root.editRoom > 0 ? Math.max(root.height - root.editRoom, CcMetrics.gridVerticalPadding + root.heldGridHeight) + (root.editRoom - height) / 2 : (root.stripAbove ? -height : root.height)
+        y: root.editRoom > 0 ? Math.max(root.height - root.editRoom, root.verticalPadding + root.heldGridHeight) + (root.editRoom - height) / 2 : (root.stripAbove ? -height : root.height)
         width: root.sheetContentWidth
         height: implicitHeight
         // Below the edit rings so the trash fill never covers them.
