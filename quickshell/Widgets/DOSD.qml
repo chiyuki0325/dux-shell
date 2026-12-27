@@ -20,7 +20,7 @@ Item {
     property real osdWidth: Theme.osdHeight
     property real osdHeight: Theme.osdHeight
     property color surfaceColor: Theme.standaloneSurface
-    property real surfaceRadius: Theme.fullRadius(alignedWidth, alignedHeight)
+    property real surfaceRadius: Theme.pillControls ? Theme.fullRadius(alignedWidth, alignedHeight) : Math.min(Theme.windowRadius, Theme.fullRadius(alignedWidth, alignedHeight))
     property int animationDuration: Theme.expressiveDurations.expressiveEffects
     property Component sheet: null
     property url sheetSource

@@ -44,7 +44,7 @@ Loader {
         id: indicator
 
         Rectangle {
-            radius: Theme.fullRadius(width, height)
+            radius: Theme.pillControls ? Theme.fullRadius(width, height) : Theme.cornerRadiusS
             color: !root.tonal ? "transparent" : root.available ? root.backgroundColor : Theme.onSurface_12
 
             DIcon {
@@ -65,7 +65,7 @@ Loader {
 
             property bool hasSettledImage: false
 
-            radius: Theme.fullRadius(width, height)
+            radius: Theme.pillControls ? Theme.fullRadius(width, height) : Theme.cornerRadiusS
             color: !root.tonal ? "transparent" : root.available ? root.backgroundColor : Theme.onSurface_12
 
             IconImage {

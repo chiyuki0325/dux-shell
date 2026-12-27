@@ -28,6 +28,7 @@ DOSD {
     content: MediaPlaybackContent {
         watcher: playbackWatcher
         vertical: root.useVertical
+        backgroundRadius: root.surfaceRadius
         onInteracted: root.resetHideTimer()
 
         MouseArea {
