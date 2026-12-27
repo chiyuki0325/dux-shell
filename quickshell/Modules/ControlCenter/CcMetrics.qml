@@ -41,7 +41,7 @@ Singleton {
     function pillRadius(width, height) {
         if (Theme.pillControls)
             return Theme.fullRadius(width, height);
-        return Math.min(Theme.cornerRadiusL, width / 2, height / 2);
+        return Math.min(Theme.cornerRadiusM, width / 2, height / 2);
     }
 
     function tileRadius(width, height, bodyHeight = height) {
@@ -93,7 +93,7 @@ Singleton {
     readonly property real iconBoxSize: touchTarget * iconScale
     readonly property real tileActiveRadius: Theme.scaledRadius(24, tileHeight / 2)
     readonly property real tallTileRadius: Theme.cornerRadiusXL
-    readonly property real iconBoxActiveRadius: Theme.cornerRadiusL
+    readonly property real iconBoxActiveRadius: Theme.cornerRadiusS
     readonly property real iconBoxIconSize: (dense ? Theme.iconSizeMedium : Theme.iconSize) * iconScale
     readonly property real tallMeterThickness: 28
     readonly property real pillMeterThickness: Math.round(18 * iconScale)

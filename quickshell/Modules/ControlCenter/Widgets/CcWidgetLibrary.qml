@@ -21,7 +21,7 @@ Rectangle {
 
     implicitWidth: CcMetrics.libraryPanelWidth
     implicitHeight: CcMetrics.libraryPanelHeight
-    radius: Theme.windowRadius
+    radius: Theme.popoutRadius
     color: Theme.readableSurface
     border.width: Theme.layerOutlineWidth
     border.color: Theme.outlineMedium

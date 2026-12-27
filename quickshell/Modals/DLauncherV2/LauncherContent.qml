@@ -339,13 +339,13 @@ FocusScope {
 
             Rectangle {
                 anchors.fill: parent
-                anchors.topMargin: -Theme.windowRadius
+                anchors.topMargin: -Theme.popoutRadius
 
                 visible: !(root.parentModal?.frameOwnsConnectedChrome ?? false) && !Theme.blurLayersActive
                 color: Theme.foregroundColor(Theme.cardSurface, Theme.isFloatingWindow(root))
                 border.width: Theme.layerOutlineWidth
                 border.color: Theme.outlineMedium
-                radius: Theme.windowRadius
+                radius: Theme.popoutRadius
             }
             DFilterChips {
                 id: modeChips

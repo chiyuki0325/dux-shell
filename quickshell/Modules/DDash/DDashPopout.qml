@@ -497,7 +497,7 @@ DPopout {
                     edgeResize: mainContainer.panelResizing || mainContainer.panelResizer.sideMovable(-1, mainContainer.panelColumns)
                     cornerResize: mainContainer.panelResizing || mainContainer.panelResizer.sideMovable(1, mainContainer.panelColumns)
                     removable: false
-                    cornerRadius: Theme.windowRadius + Theme.spacingS
+                    cornerRadius: Theme.popoutRadius + Theme.spacingS
                     handleOverhang: contentInset
                     buttonSize: PopoutMetrics.chromeButtonSize
                     iconSize: PopoutMetrics.chromeIconSize

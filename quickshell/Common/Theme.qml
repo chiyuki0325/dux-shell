@@ -1162,6 +1162,7 @@ Singleton {
         return override === undefined ? -1 : override;
     }
     readonly property real windowRadius: cornerRadiusL
+    readonly property real popoutRadius: cornerRadiusXL
     readonly property real compositorWindowRadius: compositorRadiusOverride >= 0 ? compositorRadiusOverride : cornerRadiusL
 
     function barRadius(barConfig) {
@@ -1169,7 +1170,7 @@ Singleton {
             return 0;
         if (barConfig?.cornerRadiusOverride ?? false)
             return Math.max(0, barConfig.cornerRadiusValue ?? cornerRadiusL);
-        return windowRadius;
+        return cornerRadiusL;
     }
 
     // Outer gap DMS writes into the compositor layout; -1 when the user manages gaps.

@@ -31,7 +31,7 @@ Item {
     property color backgroundColor: Theme.floatingWindowSurface
     property color borderColor: Theme.outlineVariant
     property real borderWidth: 0
-    property real cornerRadius: Theme.windowRadius
+    property real cornerRadius: Theme.popoutRadius
     property bool enableShadow: true
     property bool shouldBeVisible: false
     property bool shouldHaveFocus: shouldBeVisible
