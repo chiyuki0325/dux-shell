@@ -41,7 +41,7 @@ Singleton {
     function pillRadius(width, height) {
         if (Theme.pillControls)
             return Theme.fullRadius(width, height);
-        return Math.min(Theme.cornerRadiusM, width / 2, height / 2);
+        return Math.min(Math.max(Theme.cornerRadiusXS, Theme.popoutRadius - sheetPadding), width / 2, height / 2);
     }
 
     function tileRadius(width, height, bodyHeight = height) {

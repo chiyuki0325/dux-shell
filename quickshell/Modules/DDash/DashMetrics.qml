@@ -141,7 +141,7 @@ Singleton {
     readonly property real gridGap: CcMetrics.gridGap
     readonly property real tabMinHeight: heightForRows(minimumTabRows)
     readonly property real tabDefaultHeight: heightForRows(defaultTabRows)
-    readonly property real cardRadius: Theme.cornerRadius
+    readonly property real cardRadius: Math.max(Theme.cornerRadiusXS, Theme.popoutRadius - contentPadding)
     readonly property real surfaceRadius: Theme.cornerRadiusXL
     readonly property real mutedAlpha: 0.72
     readonly property color cardColor: Theme.foregroundColor(Theme.cardSurface, false)
