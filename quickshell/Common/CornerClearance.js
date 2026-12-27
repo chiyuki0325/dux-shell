@@ -16,7 +16,8 @@ function screenLimit(layouts, windowLimit, barRadius, spansEdge) {
             const config = layout.bars.find(input => input.config.id === instance.barId)?.config;
             if (!config || !spansEdge(config))
                 continue;
-            result = Math.min(result, limit(instance.spacing, config.squareCorners ? 0 : barRadius));
+            const radius = typeof barRadius === "function" ? barRadius(config) : (config.squareCorners ? 0 : barRadius);
+            result = Math.min(result, limit(instance.spacing, radius));
         }
     }
     return result;

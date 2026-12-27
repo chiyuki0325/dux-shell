@@ -16,6 +16,7 @@ Item {
     property bool live: Window.window?.visible ?? false
     property var options: ({})
     property real avatarSize: Theme.buttonHeightM
+    property real fontScale: 1.0
     property real textGap: Theme.spacingM
     property bool narrow: false
     property bool tall: false
@@ -192,7 +193,7 @@ Item {
         StyledText {
             width: parent.width
             text: !root.stacked && root.showHostname ? UserInfoService.username + " @ " + UserInfoService.hostname : UserInfoService.username
-            font.pixelSize: root.stacked || root.tall ? Theme.fontSizeXLarge : Theme.fontSizeLarge
+            font.pixelSize: Math.max(8, Math.round((root.stacked || root.tall ? Theme.fontSizeXLarge : Theme.fontSizeLarge) * root.fontScale))
             font.weight: Theme.fontWeightMedium
             color: root.contentColor
             horizontalAlignment: Text.AlignLeft
@@ -205,7 +206,7 @@ Item {
             width: parent.width
             visible: root.stacked && text !== ""
             text: root.detailsText
-            font.pixelSize: Theme.fontSizeSmall
+            font.pixelSize: Math.max(8, Math.round(Theme.fontSizeSmall * root.fontScale))
             color: root.mutedColor
             horizontalAlignment: Text.AlignLeft
             elide: Text.ElideRight
@@ -231,7 +232,7 @@ Item {
                 StyledText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.compositorName
-                    font.pixelSize: Theme.fontSizeSmall
+                    font.pixelSize: Math.max(8, Math.round(Theme.fontSizeSmall * root.fontScale))
                     color: root.mutedColor
                     Accessible.ignored: true
                 }
@@ -260,7 +261,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     width: Math.max(0, parent.width - uptimeIcon.width - parent.spacing)
                     text: root.uptimeText
-                    font.pixelSize: Theme.fontSizeSmall
+                    font.pixelSize: Math.max(8, Math.round(Theme.fontSizeSmall * root.fontScale))
                     color: root.mutedColor
                     wrapMode: Text.NoWrap
                     horizontalAlignment: Text.AlignLeft

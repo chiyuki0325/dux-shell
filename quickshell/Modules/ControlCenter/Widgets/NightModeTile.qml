@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Common
+import qs.Modules.ControlCenter
 import qs.Services
 import qs.DCommon.Widgets
 
@@ -20,7 +21,7 @@ CcTile {
                 width: parent.width
                 text: I18n.tr("Color Temperature", "Color Temperature")
                 color: root.contentColor
-                font.pixelSize: Theme.fontSizeMedium
+                font.pixelSize: CcMetrics.fontSizeMedium
                 elide: Text.ElideRight
             }
 

@@ -295,7 +295,7 @@ Item {
             backgroundColor: "transparent"
             normalBorderColor: "transparent"
             textColor: Theme.onSurface
-            font.pixelSize: Theme.fontSizeLarge
+            font.pixelSize: LauncherMetrics.fontSizeLarge
             font.weight: Theme.fontWeightMedium
             placeholderText: I18n.tr("Folder")
             onEditingFinished: root._commitName(text)
@@ -412,7 +412,7 @@ Item {
             StyledText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: I18n.tr("Remove from folder")
-                font.pixelSize: Theme.fontSizeSmall
+                font.pixelSize: LauncherMetrics.fontSizeSmall
                 font.weight: Theme.fontWeightMedium
                 color: Theme.inverseOnSurface
             }

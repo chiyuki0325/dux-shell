@@ -551,7 +551,7 @@ Singleton {
         const defaultGaps = typeof SettingsData !== "undefined" ? Math.max(4, (SettingsData.getPrimaryBarConfig()?.spacing ?? 4)) : 4;
         const defaultBorderSize = 2;
 
-        const cornerRadius = Theme.windowRadius;
+        const cornerRadius = Theme.compositorWindowRadius;
         const gapsOverride = typeof SettingsData !== "undefined" ? SettingsData.hyprlandLayoutGapsOverride : -1;
         const manageGaps = gapsOverride !== -2;
         const gapsIn = gapsOverride >= 0 ? gapsOverride : defaultGaps;

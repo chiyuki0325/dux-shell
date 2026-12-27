@@ -78,6 +78,17 @@ Singleton {
     // Keeps a half-row tile's icon box at buttonHeightXS at every density.
     readonly property real smallTilePadding: (touchTarget - Theme.buttonHeightXS) / 2
     readonly property real iconScale: SettingsData.controlCenterIconScale
+    readonly property real fontScale: SettingsData.controlCenterFontScale
+
+    function scaledFont(size) {
+        return Math.max(8, Math.round(size * fontScale));
+    }
+
+    readonly property real fontSizeSmall: scaledFont(Theme.fontSizeSmall)
+    readonly property real fontSizeMedium: scaledFont(Theme.fontSizeMedium)
+    readonly property real fontSizeLarge: scaledFont(Theme.fontSizeLarge)
+    readonly property real fontSizeXLarge: scaledFont(Theme.fontSizeXLarge)
+    readonly property real fontSizeXXLarge: scaledFont(Theme.fontSizeXXLarge)
     readonly property real tileIconSize: (dense ? Theme.iconSizeMedium : Theme.iconSizeLarge) * iconScale
     readonly property real iconBoxSize: touchTarget * iconScale
     readonly property real tileActiveRadius: Theme.scaledRadius(24, tileHeight / 2)
@@ -107,13 +118,13 @@ Singleton {
     readonly property real detailDialogPadding: Theme.spacingS
     readonly property real detailBandRadius: Theme.groupedListOuterRadius + detailDialogPadding
     readonly property real detailHeaderHeight: Theme.iconButtonSize
-    readonly property real detailTitleSize: Theme.fontSizeLarge
+    readonly property real detailTitleSize: fontSizeLarge
     readonly property real detailMinContentHeight: Theme.listItemTwoLineHeight * 3
     readonly property real headerActionSize: Theme.buttonHeightXS
     readonly property real headerActionIconSize: Theme.iconSizeMedium
     readonly property real headerEdgeInset: rowPaddingH - (headerActionSize - headerActionIconSize) / 2
-    readonly property real pageHeaderHeight: Theme.fontSizeXXLarge + Math.max(Theme.spacingM, Theme.spacingM * 2 + Theme.densityStepM)
-    readonly property real pageTitleSize: Theme.fontSizeXXLarge
+    readonly property real pageHeaderHeight: fontSizeXXLarge + Math.max(Theme.spacingM, Theme.spacingM * 2 + Theme.densityStepM)
+    readonly property real pageTitleSize: fontSizeXXLarge
     readonly property real detailHeightList: 350
     readonly property real detailHeightBrightness: 400
     readonly property real detailHeightDefault: 250

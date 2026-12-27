@@ -57,7 +57,7 @@ DSearchField {
 
     height: LauncherMetrics.pillHeight
     textColor: Theme.onSurface
-    font.pixelSize: Theme.fontSizeLarge
+    font.pixelSize: LauncherMetrics.fontSizeLarge
     backgroundColor: flat ? "transparent" : Theme.chipSurface
     normalBorderColor: flat ? "transparent" : Theme.outlineVariant
     leadingContent: pluginName ? pluginBadge : null
@@ -93,7 +93,7 @@ DSearchField {
                 anchors.rightMargin: Theme.spacingM
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.pluginName
-                font.pixelSize: Theme.fontSizeMedium
+                font.pixelSize: LauncherMetrics.fontSizeMedium
                 font.weight: Theme.fontWeightMedium
                 color: Theme.onPrimaryContainer
                 wrapMode: Text.NoWrap

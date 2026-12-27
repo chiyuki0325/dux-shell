@@ -141,7 +141,7 @@ DListItem {
             text: root.item?._hName ?? root.item?.name ?? ""
             // RichText ignores elide and maximumLineCount, so only dmenu markup rows get it.
             textFormat: !root.item?._hRich ? Text.PlainText : root.item.data?.markup ? Text.RichText : Text.StyledText
-            font.pixelSize: Theme.fontSizeLarge
+            font.pixelSize: LauncherMetrics.fontSizeLarge
             font.weight: (root.item?.type === "dmenu" && root.item?.data?.urgent) ? Theme.fontWeightBold : Theme.fontWeightMedium
             font.family: Theme.fontFamily
             color: (root.item?.type === "dmenu" && root.item?.data?.urgent) ? Theme.error : root.item?.data?.active ? Theme.primary : root.contentColor
@@ -153,7 +153,7 @@ DListItem {
 
         StyledTextMetrics {
             id: subProbe
-            font.pixelSize: Theme.fontSizeSmall
+            font.pixelSize: LauncherMetrics.fontSizeSmall
             elide: Qt.ElideRight
             elideWidth: textColumn.width
             text: root.item?._hRich ? HtmlElide.stripHtmlTags(root.item?._hSub ?? "") : ""
@@ -174,7 +174,7 @@ DListItem {
             anchors.topMargin: Theme.spacingXXS
             text: root.item?._hRich ? HtmlElide.elideRichText(root.item._hSub ?? "", textColumn._richBudget) : root.subtitleText
             textFormat: !root.item?._hRich ? Text.PlainText : root.item.data?.markup ? Text.RichText : Text.StyledText
-            font.pixelSize: Theme.fontSizeSmall
+            font.pixelSize: LauncherMetrics.fontSizeSmall
             font.family: Theme.fontFamily
             color: root.supportingContentColor
             wrapMode: Text.WordWrap
@@ -304,7 +304,7 @@ DListItem {
                         return "";
                     }
                 }
-                font.pixelSize: Theme.fontSizeSmall
+                font.pixelSize: LauncherMetrics.fontSizeSmall
                 color: root.supportingContentColor
             }
         }

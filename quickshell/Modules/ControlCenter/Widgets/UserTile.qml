@@ -57,6 +57,7 @@ Item {
         shape: root.shape
         options: DashRegistry.resolvedOptions("user", root.widgetData)
         avatarSize: height
+        fontScale: CcMetrics.fontScale
         textGap: Theme.spacingM
         stacked: root.rows >= 2
         contentColor: Theme.onSurface

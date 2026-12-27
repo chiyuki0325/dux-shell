@@ -198,6 +198,18 @@ Item {
                 }
 
                 SettingsSliderRow {
+                    settingKey: "launcherFontScale"
+                    tags: ["launcher", "font", "text", "scale", "size"]
+                    text: I18n.tr("Font scale")
+                    minimum: 70
+                    maximum: 150
+                    step: 5
+                    unit: "%"
+                    value: Math.round(SettingsData.launcherFontScale * 100)
+                    onSliderValueChanged: newValue => SettingsData.set("launcherFontScale", newValue / 100)
+                }
+
+                SettingsSliderRow {
                     settingKey: "appLauncherGridColumns"
                     tags: ["launcher", "grid", "columns", "layout"]
                     text: I18n.tr("Grid columns")

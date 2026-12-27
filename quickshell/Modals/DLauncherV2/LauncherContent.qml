@@ -381,14 +381,14 @@ FocusScope {
                 StyledText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "↑↓ " + I18n.tr("nav", "launcher footer hint after arrow keys, short for navigate")
-                    font.pixelSize: Theme.fontSizeSmall
+                    font.pixelSize: LauncherMetrics.fontSizeSmall
                     color: Theme.onSurfaceVariant
                 }
 
                 StyledText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: I18n.tr("Tab", "keyboard tab key name", true) + " " + I18n.tr("Actions", "noun, launcher footer hint after the tab key, also section label")
-                    font.pixelSize: Theme.fontSizeSmall
+                    font.pixelSize: LauncherMetrics.fontSizeSmall
                     color: Theme.onSurfaceVariant
                     visible: actionPanel.hasActions
                 }
@@ -412,7 +412,7 @@ FocusScope {
                 pluginIconVisible: _isDmenu ? !!controller.dmenuIcon : true
                 width: parent.width
                 textColor: Theme.onSurface
-                font.pixelSize: Theme.fontSizeLarge
+                font.pixelSize: LauncherMetrics.fontSizeLarge
                 enabled: root.parentModal ? (root.parentModal.spotlightOpen || root.parentModal.isClosing || !!root.parentModal.searchAlwaysEnabled) : true
                 placeholderText: _isDmenu ? controller.dmenuPlaceholder : (I18n.tr("Search", "search field placeholder") + "…")
                 echoMode: (_isDmenu && controller.dmenuPassword) ? TextInput.Password : TextInput.Normal
@@ -487,7 +487,7 @@ FocusScope {
                 text: controller.dmenuMesg
                 wrapMode: Text.WordWrap
                 color: Theme.onSurfaceVariant
-                font.pixelSize: Theme.fontSizeSmall
+                font.pixelSize: LauncherMetrics.fontSizeSmall
             }
         }
 
@@ -680,7 +680,7 @@ FocusScope {
                         cornerRadius: Theme.fullRadius(width, height)
                         backgroundColor: Theme.floatingWindowFieldColor
                         placeholderText: I18n.tr("ext", "launcher file search placeholder, short for file extension")
-                        font.pixelSize: Theme.fontSizeMedium
+                        font.pixelSize: LauncherMetrics.fontSizeMedium
                         showClearButton: text.length > 0
 
                         onTextChanged: {

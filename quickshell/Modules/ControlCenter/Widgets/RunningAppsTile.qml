@@ -65,14 +65,14 @@ CcTile {
 
             StyledTextMetrics {
                 id: fullMetrics
-                font.pixelSize: Theme.fontSizeMedium
+                font.pixelSize: CcMetrics.fontSizeMedium
                 font.weight: Theme.fontWeightMedium
                 text: root.countText
             }
 
             StyledTextMetrics {
                 id: shortMetrics
-                font.pixelSize: Theme.fontSizeMedium
+                font.pixelSize: CcMetrics.fontSizeMedium
                 font.weight: Theme.fontWeightMedium
                 text: String(root.toplevels.length)
             }
@@ -115,7 +115,7 @@ CcTile {
                 anchors.rightMargin: body.showChevron ? Theme.spacingXS : Theme.spacingM
                 anchors.verticalCenter: parent.verticalCenter
                 text: body.label
-                font.pixelSize: Theme.fontSizeMedium
+                font.pixelSize: CcMetrics.fontSizeMedium
                 font.weight: Theme.fontWeightMedium
                 color: root.contentColor
                 elide: Text.ElideRight

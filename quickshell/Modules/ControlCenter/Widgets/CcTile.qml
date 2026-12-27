@@ -41,7 +41,7 @@ Item {
     readonly property real tilePadding: tall && !narrow ? CcMetrics.tallTilePadding : small ? CcMetrics.smallTilePadding : CcMetrics.tilePadding
     readonly property real baseIconExtent: Math.min(Math.max(CcMetrics.touchTarget, CcMetrics.iconBoxSize), bodyHeight - tilePadding * 2, width - tilePadding * 2)
     readonly property real iconExtent: stacked ? Math.max(0, Math.min(baseIconExtent, height - tilePadding * 2 - Theme.spacingS - titleLabel.implicitHeight)) : baseIconExtent
-    readonly property real headerHeight: Math.max(baseIconExtent, (denseText ? Theme.fontSizeMedium + Theme.fontSizeSmall : Theme.fontSizeLarge + Theme.fontSizeMedium) + Theme.spacingS)
+    readonly property real headerHeight: Math.max(baseIconExtent, (denseText ? CcMetrics.fontSizeMedium + CcMetrics.fontSizeSmall : CcMetrics.fontSizeLarge + CcMetrics.fontSizeMedium) + Theme.spacingS)
     readonly property bool stacked: tall && !expanded && width <= height
     readonly property bool narrow: width < CcMetrics.expandedTileMinWidth
     readonly property bool denseText: narrow || small || CcMetrics.denseTileText
@@ -398,7 +398,7 @@ Item {
                     width: parent.width
                     text: root.densePill && root.denseTitle !== "" ? root.denseTitle : root.title
                     color: root.contentColor
-                    font.pixelSize: root.denseText ? Theme.fontSizeMedium : Theme.fontSizeLarge
+                    font.pixelSize: root.denseText ? CcMetrics.fontSizeMedium : CcMetrics.fontSizeLarge
                     font.weight: Theme.fontWeightMedium
                     elide: Text.ElideRight
                     wrapMode: root.stacked ? Text.Wrap : Text.NoWrap
@@ -413,7 +413,7 @@ Item {
                     width: parent.width
                     text: root.subtitle
                     color: root.subtitleColor
-                    font.pixelSize: root.denseText ? Theme.fontSizeSmall : Theme.fontSizeMedium
+                    font.pixelSize: root.denseText ? CcMetrics.fontSizeSmall : CcMetrics.fontSizeMedium
                     elide: Text.ElideRight
                     wrapMode: Text.NoWrap
                     horizontalAlignment: root.stacked && root.narrow ? Text.AlignHCenter : Text.AlignLeft

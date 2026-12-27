@@ -36,4 +36,5 @@ test("only floating bars that reach a corner bound the screen limit", () => {
     assert.equal(clearance.screenLimit([layout({ spacing: 4 }, { short: true })], 50, 18, spans), 50);
     assert.equal(clearance.screenLimit([layout({ spacing: 4 }, {})], 50, 18, spans), clearance.limit(4, 18));
     assert.equal(clearance.screenLimit([layout({ spacing: 4 }, { squareCorners: true })], 50, 18, spans), clearance.limit(4, 0));
+    assert.equal(clearance.screenLimit([layout({ spacing: 4 }, { cornerRadiusOverride: true, cornerRadiusValue: 10 })], 50, config => config.cornerRadiusOverride ? config.cornerRadiusValue : 18, spans), clearance.limit(4, 10));
 });

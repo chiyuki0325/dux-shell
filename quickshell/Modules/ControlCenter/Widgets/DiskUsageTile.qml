@@ -57,7 +57,7 @@ CcTile {
                 StyledText {
                     anchors.centerIn: parent
                     text: root.selectedMount ? Math.round(root.usagePercent) + "%" : "--"
-                    font.pixelSize: Theme.fontSizeSmall
+                    font.pixelSize: CcMetrics.fontSizeSmall
                     font.weight: Theme.fontWeightMedium
                     color: root.contentColor
                 }
@@ -86,7 +86,7 @@ CcTile {
                 StyledText {
                     anchors.centerIn: parent
                     text: root.selectedMount ? Math.round(root.usagePercent) + "%" : "--"
-                    font.pixelSize: Theme.fontSizeXXLarge
+                    font.pixelSize: CcMetrics.fontSizeXXLarge
                     font.weight: Theme.fontWeightMedium
                     color: root.contentColor
                 }

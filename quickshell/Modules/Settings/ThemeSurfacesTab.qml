@@ -349,17 +349,17 @@ Column {
 
             SettingsToggleSliderRow {
                 tab: "theme"
-                tags: ["window", "corner", "radius", "match", "follow", "link", "strength", "rounded", "popout", "menu", "modal", "compositor", "niri", "hyprland", "mango"]
+                tags: ["window", "corner", "radius", "match", "follow", "link", "strength", "rounded", "compositor", "niri", "hyprland", "mango"]
                 settingKey: "windowRadius"
                 text: I18n.tr("Override window radius", "toggle: stop the window radius following the corner style setting")
                 sliderText: I18n.tr("Radius")
                 visible: root.windowRadiusKey !== ""
                 checked: Theme.compositorRadiusOverride >= 0
-                value: Theme.windowRadius
+                value: Theme.compositorWindowRadius
                 minimum: 0
                 maximum: 64
                 unit: "px"
-                onToggled: checked => SettingsData.set(root.windowRadiusKey, checked ? Math.round(Theme.windowRadius) : -1)
+                onToggled: checked => SettingsData.set(root.windowRadiusKey, checked ? Math.round(Theme.compositorWindowRadius) : -1)
                 onSliderDragFinished: finalValue => SettingsData.set(root.windowRadiusKey, finalValue)
             }
         }
@@ -645,6 +645,19 @@ Column {
                 decimals: 2
                 value: Math.round(SettingsData.controlCenterIconScale * 100)
                 onSliderValueChanged: value => SettingsData.set("controlCenterIconScale", value / 100)
+            }
+
+            SettingsSliderRow {
+                tab: "theme"
+                tags: ["control", "center", "font", "text", "scale", "size", "tile"]
+                settingKey: "controlCenterFontScale"
+                text: I18n.tr("Font scale")
+                minimum: 70
+                maximum: 150
+                step: 5
+                unit: "%"
+                value: Math.round(SettingsData.controlCenterFontScale * 100)
+                onSliderValueChanged: value => SettingsData.set("controlCenterFontScale", value / 100)
             }
         }
     }

@@ -138,7 +138,7 @@ awk '$1 == "xray" { print FILENAME ":" FNR; exit }' $files 2>/dev/null`;
                     parentModal: root.parentModal
                     section: "windowRadius"
                     settingLabel: I18n.tr("Window radius")
-                    reason: Math.round(Theme.windowRadius) + "px"
+                    reason: Math.round(Theme.compositorWindowRadius) + "px"
                 }
 
                 SettingsToggleSliderRow {
@@ -437,7 +437,7 @@ awk '$1 == "xray" { print FILENAME ":" FNR; exit }' $files 2>/dev/null`;
                     parentModal: root.parentModal
                     section: "windowRadius"
                     settingLabel: I18n.tr("Window radius")
-                    reason: Math.round(Theme.windowRadius) + "px"
+                    reason: Math.round(Theme.compositorWindowRadius) + "px"
                 }
 
                 SettingsToggleSliderRow {
@@ -929,7 +929,7 @@ awk '$1 == "xray" { print FILENAME ":" FNR; exit }' $files 2>/dev/null`;
                     parentModal: root.parentModal
                     section: "windowRadius"
                     settingLabel: I18n.tr("Window radius")
-                    reason: Math.round(Theme.windowRadius) + "px"
+                    reason: Math.round(Theme.compositorWindowRadius) + "px"
                 }
 
                 SettingsToggleSliderRow {

@@ -5,6 +5,16 @@ import Quickshell
 import qs.Common
 
 Singleton {
+    readonly property real fontScale: SettingsData.launcherFontScale
+
+    function scaledFont(size) {
+        return Math.max(8, Math.round(size * fontScale));
+    }
+
+    readonly property real fontSizeSmall: scaledFont(Theme.fontSizeSmall)
+    readonly property real fontSizeMedium: scaledFont(Theme.fontSizeMedium)
+    readonly property real fontSizeLarge: scaledFont(Theme.fontSizeLarge)
+
     // Dense floor: the 36px row preview needs the room
     readonly property real rowHeight: Math.max(Theme.listItemHeight + Theme.densityStepM, Theme.buttonHeightS + Theme.spacingXS)
     readonly property real rowPadding: Theme.spacingL + Theme.densityStepS
@@ -63,7 +73,7 @@ Singleton {
 
     FontMetrics {
         id: tileLabelMetrics
-        font.pixelSize: Theme.fontSizeSmall
+        font.pixelSize: fontSizeSmall
         font.weight: Theme.fontWeightMedium
         font.family: Theme.fontFamily
     }

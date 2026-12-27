@@ -1161,7 +1161,17 @@ Singleton {
         const override = SettingsData[CompositorService.configKey + "LayoutRadiusOverride"];
         return override === undefined ? -1 : override;
     }
-    readonly property real windowRadius: compositorRadiusOverride >= 0 ? compositorRadiusOverride : cornerRadiusL
+    readonly property real windowRadius: cornerRadiusL
+    readonly property real compositorWindowRadius: compositorRadiusOverride >= 0 ? compositorRadiusOverride : cornerRadiusL
+
+    function barRadius(barConfig) {
+        if (barConfig?.squareCorners ?? false)
+            return 0;
+        if (barConfig?.cornerRadiusOverride ?? false)
+            return Math.max(0, barConfig.cornerRadiusValue ?? cornerRadiusL);
+        return windowRadius;
+    }
+
     // Outer gap DMS writes into the compositor layout; -1 when the user manages gaps.
     readonly property int compositorOuterGap: {
         if (typeof SettingsData === "undefined" || !CompositorService.supportsLayoutConfig)
@@ -1182,7 +1192,7 @@ Singleton {
         return size >= 0 ? size : 2;
     }
     // Focus rings draw outside the window, so the border eats into the gap and widens the corner.
-    readonly property real windowCornerLimit: compositorOuterGap < 0 ? Infinity : CornerClearance.limit(compositorOuterGap - compositorBorderSize, windowRadius + compositorBorderSize)
+    readonly property real windowCornerLimit: compositorOuterGap < 0 ? Infinity : CornerClearance.limit(compositorOuterGap - compositorBorderSize, compositorWindowRadius + compositorBorderSize)
     readonly property real frameRadius: typeof SettingsData === "undefined" ? 0 : Math.min(SettingsData.frameRounding, windowCornerLimit)
 
     function scaledRadius(radius, limit) {

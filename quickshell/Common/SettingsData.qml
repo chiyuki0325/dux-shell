@@ -488,6 +488,7 @@ Singleton {
     property int controlCenterColumns: Spec.SPEC.controlCenterColumns.def
     property int controlCenterRows: Spec.SPEC.controlCenterRows.def
     property real controlCenterIconScale: Spec.SPEC.controlCenterIconScale.def
+    property real controlCenterFontScale: Spec.SPEC.controlCenterFontScale.def
     property string controlCenterEditLayout: Spec.SPEC.controlCenterEditLayout.def
     property var controlCenterWidgets: Spec.SPEC.controlCenterWidgets.def
 
@@ -533,6 +534,7 @@ Singleton {
     property bool umbrielOverviewOverlayEnabled: Spec.SPEC.umbrielOverviewOverlayEnabled.def
     property string umbrielOverviewLauncherStyle: Spec.SPEC.umbrielOverviewLauncherStyle.def
     property string dankLauncherV2Size: Spec.SPEC.dankLauncherV2Size.def
+    property real launcherFontScale: Spec.SPEC.launcherFontScale.def
     property bool dankLauncherV2ShowSourceBadges: Spec.SPEC.dankLauncherV2ShowSourceBadges.def
     property bool dankLauncherV2ShowAppIcons: Spec.SPEC.dankLauncherV2ShowAppIcons.def
     property bool dankLauncherV2ShowAppDescriptions: Spec.SPEC.dankLauncherV2ShowAppDescriptions.def

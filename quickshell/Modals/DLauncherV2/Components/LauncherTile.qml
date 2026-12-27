@@ -211,7 +211,7 @@ Rectangle {
                     text: root.item?._hName ?? root.item?.name ?? ""
                     // RichText ignores elide and maximumLineCount, so only dmenu markup rows get it.
                     textFormat: !root.item?._hRich ? Text.PlainText : root.item.data?.markup ? Text.RichText : Text.StyledText
-                    font.pixelSize: Theme.fontSizeSmall
+                    font.pixelSize: LauncherMetrics.fontSizeSmall
                     font.weight: Theme.fontWeightMedium
                     font.family: Theme.fontFamily
                     color: root.contentColor

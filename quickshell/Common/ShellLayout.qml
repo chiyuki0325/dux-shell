@@ -51,7 +51,7 @@ Singleton {
         });
     })
     // Largest screen-corner radius that clears window corners and floating bars on every screen.
-    readonly property real screenCornerLimit: CornerClearance.screenLimit(layouts, Theme.windowCornerLimit, Theme.windowRadius, config => root.barSpansEdge(config))
+    readonly property real screenCornerLimit: CornerClearance.screenLimit(layouts, Theme.windowCornerLimit, config => Theme.barRadius(config), config => root.barSpansEdge(config))
     readonly property var islandKeys: layouts.reduce((keys, layout) => keys.concat(layout.instances.filter(instance => instance.hostsIsland && !instance.free).map(instance => instance.key)), [])
     readonly property var freeIslandKeys: layouts.reduce((keys, layout) => keys.concat(layout.instances.filter(instance => instance.free).map(instance => instance.key)), [])
 

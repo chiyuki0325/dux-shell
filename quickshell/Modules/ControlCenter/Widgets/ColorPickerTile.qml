@@ -24,7 +24,7 @@ CcTile {
                 width: parent.width
                 text: I18n.tr("Recent Colors")
                 color: root.subtitleColor
-                font.pixelSize: Theme.fontSizeMedium
+                font.pixelSize: CcMetrics.fontSizeMedium
                 elide: Text.ElideRight
             }
 

@@ -214,6 +214,32 @@ Item {
                         })
                 }
 
+                SettingsToggleSliderRow {
+                    settingKey: "barCornerRadius"
+                    resetStore: bar
+                    text: I18n.tr("Custom radius")
+                    sliderText: I18n.tr("Radius")
+                    tags: ["bar", "corners", "radius", "rounded"]
+                    visible: !(bar.selectedBarConfig?.squareCorners ?? false) && !bar.selectedBarFrameSanitized && !bar.islandOwnsSelectedBarTop
+                    valueKeys: ["cornerRadiusValue"]
+                    checked: bar.selectedBarConfig?.cornerRadiusOverride ?? false
+                    unit: "px"
+                    value: bar.selectedBarConfig?.cornerRadiusValue ?? Math.round(Theme.windowRadius)
+                    minimum: 0
+                    maximum: 64
+                    onToggled: checked => {
+                        const patch = {
+                            cornerRadiusOverride: checked
+                        };
+                        if (checked && bar.selectedBarConfig?.cornerRadiusValue === undefined)
+                            patch.cornerRadiusValue = Math.round(Theme.windowRadius);
+                        SettingsData.updateBarConfig(bar.selectedBarId, patch);
+                    }
+                    onSliderDragFinished: finalValue => SettingsData.updateBarConfig(bar.selectedBarId, {
+                            cornerRadiusValue: finalValue
+                        })
+                }
+
                 SettingsButtonGroupRow {
                     settingKey: "barEdgePlacement"
                     tags: ["attached", "edge", "screen", "flush", "floating", "gap"]

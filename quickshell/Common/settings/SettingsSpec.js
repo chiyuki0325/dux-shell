@@ -705,6 +705,9 @@ var LOCAL_SPEC = {
     controlCenterIconScale: {
         def: 1.0
     },
+    controlCenterFontScale: {
+        def: 1.0
+    },
     controlCenterEditLayout: {
         def: "docked",
         coerce: controlCenterEditLayout
@@ -1005,6 +1008,9 @@ var LOCAL_SPEC = {
     },
     dankLauncherV2Size: {
         def: "compact"
+    },
+    launcherFontScale: {
+        def: 1.0
     },
     dankLauncherV2ShowSourceBadges: {
         def: true
@@ -1938,6 +1944,8 @@ var LOCAL_SPEC = {
                 widgetFollowInterfaceStyle: true,
                 widgetTransparency: 1.0,
                 squareCorners: false,
+                cornerRadiusOverride: false,
+                cornerRadiusValue: 10,
                 noBackground: false,
                 widgetStyle: "pills",
                 maximizeWidgetIcons: false,

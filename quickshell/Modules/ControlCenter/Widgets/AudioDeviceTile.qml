@@ -45,7 +45,7 @@ CcTile {
                 StyledText {
                     anchors.centerIn: parent
                     text: root.audio ? Math.round(AudioService.getNodeVolume(root.node) * 100) + "%" : "--"
-                    font.pixelSize: Theme.fontSizeSmall
+                    font.pixelSize: CcMetrics.fontSizeSmall
                     font.weight: Theme.fontWeightMedium
                     color: root.contentColor
                 }

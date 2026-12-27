@@ -100,7 +100,7 @@ Item {
             StyledText {
                 width: parent.width
                 text: root.sliderLabel
-                font.pixelSize: CcMetrics.denseTileText ? Theme.fontSizeMedium : Theme.fontSizeLarge
+                font.pixelSize: CcMetrics.denseTileText ? CcMetrics.fontSizeMedium : CcMetrics.fontSizeLarge
                 font.weight: Theme.fontWeightMedium
                 color: root.sliderEnabled ? Theme.surfaceText : Theme.onSurface_38
                 elide: Text.ElideRight
@@ -110,7 +110,7 @@ Item {
             StyledText {
                 width: parent.width
                 text: slider.formatValue(slider.valueOverride >= 0 ? slider.valueOverride : slider.value)
-                font.pixelSize: root.vertical ? Theme.fontSizeLarge : CcMetrics.denseTileText ? Theme.fontSizeSmall : Theme.fontSizeMedium
+                font.pixelSize: root.vertical ? CcMetrics.fontSizeLarge : CcMetrics.denseTileText ? CcMetrics.fontSizeSmall : CcMetrics.fontSizeMedium
                 color: root.sliderEnabled ? Theme.surfaceVariantText : Theme.onSurface_38
                 horizontalAlignment: root.vertical ? Text.AlignHCenter : Text.AlignLeft
                 visible: root.showNumber
